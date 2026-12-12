@@ -1,0 +1,78 @@
+{
+	"comment": [
+		"Known legitimate numeric drift for the verification-project comparison",
+		"(Tests/verificationtest/verificationtest.py). Entries listed here are",
+		"reported as 'known drift' instead of hard failures, provided a documented",
+		"fraction of the golden numbers still reproduces exactly: 'minMatchedOld'",
+		"= fraction of the stored golden values found in the fresh table (within",
+		"tolerance), 'minMatchedNew' = fraction of the fresh values accounted for",
+		"by the golden. Defaults 0.5 / 0.25; entries may override.",
+		"Every entry traces to a documented upstream version change, see the cited",
+		"section of the night-run report (2026-12-12,",
+		"/mnt/nieuwePartitie/virtuoos/reports/verification-night.md).",
+		"None of them trace to the branch's currency/date(time)/dataset-constructor work.",
+		"Observed fractions (2026-12-12 run of this harness) are noted per entry."
+	],
+	"drifts": [
+		{
+			"file": "Friedman.jasp",
+			"analysis": "AnovaRepeatedMeasures",
+			"table": "friedmanTable",
+			"reason": "Kendall's W definitional change: current value is the standard W = chi^2/(n(k-1)); chi^2, df and p match the golden exactly",
+			"reference": "verification-night.md 6.1"
+		},
+		{
+			"file": "Wilcoxen.jasp",
+			"analysis": "TTestPairedSamples",
+			"table": "ttest",
+			"reason": "Wilcoxon signed-rank p moved from the normal approximation to R's exact test, the z-statistic is recomputed accordingly, and the old rank-biserial effect-size block is no longer part of this table; W matches the golden exactly (1 of 8 golden numbers expected to reproduce: W)",
+			"minMatchedOld": 0.1,
+			"minMatchedNew": 0.3,
+			"reference": "verification-night.md 6.3"
+		},
+		{
+			"file": "Reliability.jasp",
+			"analysis": "reliabilityFrequentist",
+			"table": "scaleTable",
+			"reason": "Point estimates (omega/alpha/lambda2) match the golden exactly; CIs use the new van der Ark (2024) analytic-SE method, alpha now has a CI at all, the table gained an SE column and the old lambda6/mean-inter-item rows are no longer shown (only 3 of 13 golden numbers are expected to reproduce: the three point estimates)",
+			"minMatchedOld": 0.2,
+			"minMatchedNew": 0.15,
+			"reference": "verification-night.md 6.4"
+		},
+		{
+			"file": "Reliability.jasp",
+			"analysis": "reliabilityFrequentist",
+			"table": "itemTable",
+			"reason": "Item-rest statistics table gained many columns (CI method change, see scaleTable); the overlapping point estimates reproduce",
+			"minMatchedOld": 0.7,
+			"reference": "verification-night.md 6.4"
+		},
+		{
+			"file": "LogReg.jasp",
+			"analysis": "RegressionLogistic",
+			"table": "estimatesTable",
+			"reason": "The table now shows the M0/M1/M2 blockwise sequence (the golden has the M2 full model only) and dropped the standardized-coefficient columns; all M2 coefficients/ORs/SEs/p-values match the golden to ~15 decimals (observed 35/55 golden values reproduced)",
+			"minMatchedOld": 0.55,
+			"minMatchedNew": 0.35,
+			"reference": "verification-night.md 4 (LogReg row)"
+		},
+		{
+			"file": "LogReg.jasp",
+			"analysis": "RegressionLogistic",
+			"table": "modelSummary",
+			"reason": "Now a 3-model (M0/M1/M2) summary instead of the old H0/H1 table; the null model and the R^2 measure set changed (the full-model AIC/BIC/deviance/dof match the golden exactly)",
+			"minMatchedOld": 0.35,
+			"minMatchedNew": 0.15,
+			"reference": "verification-night.md 4 (LogReg row)"
+		},
+		{
+			"file": "Ranova.jasp",
+			"analysis": "AnovaRepeatedMeasures",
+			"table": "tableDescriptives",
+			"reason": "Descriptives gained SE and CoV columns; all overlapping values identical (two golden values from a dropped duplicate column no longer appear)",
+			"minMatchedOld": 0.65,
+			"minMatchedNew": 0.5,
+			"reference": "verification-night.md 4 (Ranova row)"
+		}
+	]
+}
