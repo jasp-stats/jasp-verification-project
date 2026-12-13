@@ -18,14 +18,14 @@
 			"file": "Friedman.jasp",
 			"analysis": "AnovaRepeatedMeasures",
 			"table": "friedmanTable",
-			"reason": "Kendall's W definitional change: current value is the standard W = chi^2/(n(k-1)); chi^2, df and p match the golden exactly",
+			"reason": "Kendall's W definitional change (upstream, not branch-caused): the Friedman test itself is exact - chi^2=11.94545, df=3, p=0.007572365 all identical to the golden - only the derived W differs: golden (0.12-era) 0.34563164 vs current 0.36198347 (4.5% relative deviation). The current value is the standard textbook definition W = chi^2/(n(k-1)), verified in R; the old value used a different (possibly tie-corrected) formula. So this is a definitional change in an effect-size statistic, not a computation regression; no action needed unless historical output continuity is desired.",
 			"reference": "verification-night.md 6.1"
 		},
 		{
 			"file": "Wilcoxen.jasp",
 			"analysis": "TTestPairedSamples",
 			"table": "ttest",
-			"reason": "Wilcoxon signed-rank p moved from the normal approximation to R's exact test, the z-statistic is recomputed accordingly, and the old rank-biserial effect-size block is no longer part of this table; W matches the golden exactly (1 of 8 golden numbers expected to reproduce: W)",
+			"reason": "Wilcoxon signed-rank p-value method change (upstream, not branch-caused): W=15 matches the golden exactly. The p moved from R's normal approximation (golden 0.2209717353910121 = wilcox.test(exact=FALSE, correct=TRUE)) to R's exact test (current 0.224609375, verified in R), and z is recomputed accordingly (old -0.83046648 vs current -1.274117978594064); the old rank-biserial effect-size block is no longer part of this table. The module's own upstream verification ref expects the old p with the new z, an internally inconsistent ref, so that test presumably fails on upstream master too - pre-existing drift, ref needs an upstream refresh (1 of 8 golden numbers expected to reproduce: W)",
 			"minMatchedOld": 0.1,
 			"minMatchedNew": 0.3,
 			"reference": "verification-night.md 6.3"
@@ -34,7 +34,7 @@
 			"file": "Reliability.jasp",
 			"analysis": "reliabilityFrequentist",
 			"table": "scaleTable",
-			"reason": "Point estimates (omega/alpha/lambda2) match the golden exactly; CIs use the new van der Ark (2024) analytic-SE method, alpha now has a CI at all, the table gained an SE column and the old lambda6/mean-inter-item rows are no longer shown (only 3 of 13 golden numbers are expected to reproduce: the three point estimates)",
+			"reason": "Reliability CI method change (upstream, not branch-caused): the point estimates match the golden exactly (omega 0.7628304698750673, alpha 0.7573812635453179, lambda2 0.7645529088003854). Only the CI bounds differ (omega: golden [0.74294, 0.77119] vs current [0.74880, 0.77686]) because the 0.12-era analytic interval method was replaced upstream by the van der Ark (2024) analytic-SE method. Alpha now gets a CI at all (the old file left it empty), the table gained an SE column, and the old lambda6/mean-inter-item rows are no longer shown - estimation is unchanged, only the interval/display layer changed (only 3 of 13 golden numbers are expected to reproduce: the three point estimates)",
 			"minMatchedOld": 0.2,
 			"minMatchedNew": 0.15,
 			"reference": "verification-night.md 6.4"
@@ -43,7 +43,7 @@
 			"file": "Reliability.jasp",
 			"analysis": "reliabilityFrequentist",
 			"table": "itemTable",
-			"reason": "Item-rest statistics table gained many columns (CI method change, see scaleTable); the overlapping point estimates reproduce",
+			"reason": "Item-rest table grew many columns together with the CI/SE method change (van der Ark 2024 analytic SEs, see the scaleTable entry); the overlapping point estimates reproduce the golden values. Column additions are display drift, not estimate drift (upstream, not branch-caused)",
 			"minMatchedOld": 0.7,
 			"reference": "verification-night.md 6.4"
 		},
@@ -51,7 +51,7 @@
 			"file": "LogReg.jasp",
 			"analysis": "RegressionLogistic",
 			"table": "estimatesTable",
-			"reason": "The table now shows the M0/M1/M2 blockwise sequence (the golden has the M2 full model only) and dropped the standardized-coefficient columns; all M2 coefficients/ORs/SEs/p-values match the golden to ~15 decimals (observed 35/55 golden values reproduced)",
+			"reason": "Table restructure, estimates unchanged (upstream, not branch-caused): the current table shows the M0/M1/M2 blockwise sequence (the golden .jasp stored the M2 full model only) and dropped the standardized-coefficient columns. The M2 full-model coefficients/ORs match the golden exactly (3.7597/-0.0392/-1.292/-2.5214/-2.6314) - the extra rows are new output, not changed estimates (observed 35/55 golden values reproduced)",
 			"minMatchedOld": 0.55,
 			"minMatchedNew": 0.35,
 			"reference": "verification-night.md 4 (LogReg row)"
@@ -60,7 +60,7 @@
 			"file": "LogReg.jasp",
 			"analysis": "RegressionLogistic",
 			"table": "modelSummary",
-			"reason": "Now a 3-model (M0/M1/M2) summary instead of the old H0/H1 table; the null model and the R^2 measure set changed (the full-model AIC/BIC/deviance/dof match the golden exactly)",
+			"reason": "Table restructure, full-model fit unchanged (upstream, not branch-caused): now a 3-model (M0/M1/M2) summary instead of the old H0/H1 table; the null-model rows and the R^2 measure set changed. The full-model AIC/BIC/deviance/dof match the golden exactly - the deviation is added models/measures, not a changed fit",
 			"minMatchedOld": 0.35,
 			"minMatchedNew": 0.15,
 			"reference": "verification-night.md 4 (LogReg row)"
@@ -69,7 +69,7 @@
 			"file": "Ranova.jasp",
 			"analysis": "AnovaRepeatedMeasures",
 			"table": "tableDescriptives",
-			"reason": "Descriptives gained SE and CoV columns; all overlapping values identical (two golden values from a dropped duplicate column no longer appear)",
+			"reason": "Display-only column additions (upstream, not branch-caused): the RM-ANOVA descriptives table gained SE and CoV columns; all overlapping values are identical to the golden, and the two no-longer-appearing golden values come from a dropped duplicate column. The between-subjects table matches the golden exactly and the within-subjects table is a shape-match - extra summary columns, not changed statistics",
 			"minMatchedOld": 0.65,
 			"minMatchedNew": 0.5,
 			"reference": "verification-night.md 4 (Ranova row)"
