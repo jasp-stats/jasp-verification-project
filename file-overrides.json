@@ -1,0 +1,25 @@
+{
+	"comment": [
+		"Per-file option overrides applied after the old->current option map in",
+		"verificationtest.py. Needed where a saved .jasp file is internally",
+		"inconsistent with its own stored golden results.",
+		"EFA.jasp / PCA.jasp: the stored golden results are a 4-factor run on the",
+		"correlation matrix (GoF df=167 confirms), while the saved options say",
+		"numberOfFactors=1 / baseDecompositionOn=correlation — the file was edited",
+		"after saving (verification-night.md 6.2). The overrides reproduce the",
+		"golden: rotated SS loadings [3.0336, 2.8545, 1.9859, 1.4351] and",
+		"eigenvalue 7.290047063618987 match exactly.",
+		"Note: the current EFA/PCA form default for baseDecompositionOn is",
+		"polychoricTetrachoricCorrelationMatrix, so the explicit override is required."
+	],
+	"overrides": {
+		"EFA.jasp": {
+			"manualNumberOfFactors": 4,
+			"baseDecompositionOn": "correlationMatrix"
+		},
+		"PCA.jasp": {
+			"manualNumberOfComponents": 4,
+			"baseDecompositionOn": "correlationMatrix"
+		}
+	}
+}
